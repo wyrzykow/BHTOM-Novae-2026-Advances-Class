@@ -1,0 +1,322 @@
+%-----------------------------------------------------------------------
+%                                                                 aa.tex
+% AA vers. 9.4, LaTeX class for Astronomy & Astrophysics
+% Demonstration file
+%                                                       (c) EDP Sciences
+%-----------------------------------------------------------------------
+%
+%\documentclass[referee]{aa}    % for a referee version
+%\documentclass[onecolumn]{aa}  % for a paper on 1 column  
+%\documentclass[longauth]{aa}   % for long lists of authors and/or affiliations. 
+                                % This command displays the first eight authors on page 1
+                                % and shift the whole list after the references.
+                                % Ensure to separate each author with the \and command (see below)
+%\documentclass[letter]{aa}     % for the letters
+%\documentclass[bibyear]{aa}    % if the references are not structured
+                                % according to the author-year natbib style
+
+\documentclass{aa}  
+\usepackage{polski}
+\usepackage{graphicx}
+\usepackage{txfonts}
+\usepackage{lipsum}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{capt-of}
+\usepackage{subcaption}         % necessary for continued figures, example in section 3
+                                % and appendix
+\usepackage{lscape}             % to rotate a single page table, example in appendix.
+                                % For landscape tables, see the longtable examples.
+\usepackage{placeins}           % useful with \FloatBarrier, to keep 
+                                % onecolumn floats from drifting to the next section
+                                
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\usepackage[options]{hyperref}
+% To add links in your PDF file, use the package "hyperref"
+% with options according to your LaTeX or PDFLaTeX drivers.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[
+    colorlinks=true,
+    citecolor=blue,
+    linkcolor=blue,
+    urlcolor=blue
+]{hyperref}
+
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% if you use custom commands in your title,
+% ensure to check your title when submitting!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+   \title{Astronomy \& Astrophysics \LaTeX\ template}
+
+   \subtitle{Subtitle}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Please separate each author with the \and command
+%
+% Use the \corrauth to provide the corresponding
+% author address. It will be automatically inserted as 
+% footnote in the PDF output.
+%
+% Please DO NOT include ORCIDs next to author names.
+% Instead, please provide an active address for each coauthor:
+% it will be automatically extracted by EDPS editorial system, 
+% and co-authors will be be able to authenticate their ORCID.
+%
+% Only authenticated ORCIDs will be taken into account.
+% ORCIDs included here will be removed.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+   \author{G. Armista\inst{1} \email{g.armista@student.uw.edu.pl}
+        \and J. Barchwic\inst{1}\email{j.barchwic@student.uw.edu.pl}
+        \and J. S. Borkowski\inst{1}\email{js.borkowsk3@student.uw.edu.pl}
+        \and R. D. Bryl \inst{1} \email{r.bryl@student.uw.edu.pl}
+        \and F. Hansdorfer \inst{1}
+        \and K. Jerzy. Kilijanczyk\inst{1}\email{k.kilijanczy@student.uw.edu.pl}
+        \and R. P. Kowalczyk\inst{1}\email{rp.kowalczyk@student.uw.edu.pl}
+        \and P. Kubiak\inst{1}\email{pm.kubiak@student.uw.edu.pl}
+        \and K. Mosiej\inst{1}\email{k.mosiej2@student.uw.edu.pl}
+        \and A. J. Pucek\inst{1} \email{apucek@astrouw.edu.pl}
+        \and A. Regiński\inst{1}\corrauth{support@nestor-edp.org}
+        \and S. R\'o\.zy\'nski\inst{1}\email{s.rozynski@student.uw.edu.pl}
+        \and J. K. Walicka \inst{1}\email{jk.walicka@student.uw.edu.pl}
+        \and Ł. Wyrzykowski\inst{1}}
+
+   \institute{Astronomical Observatory, University of Warsaw, Al. Ujazdowskie 4, 00-478 Warszawa, Poland}
+
+   \date{Started: 19 Nov 2026}
+
+% \abstract{}{}{}{}{}
+% 5 {} token are mandatory
+ 
+  \abstract
+  % context heading (optional)
+  % {} leave it empty if necessary  
+   {Optional, leave empty if necessary.  The heading “Context” is used when needed to
+give background information on the research conducted in the paper}
+  % aims heading (mandatory)
+   {Mandatory. The objectives of the paper are defined here.} 
+  % methods heading (mandatory)
+   {Mandatory. The methods of the investigation are outlined here}
+  % results heading (mandatory)
+   {Mandatory. The results are summarized here.}
+  % conclusions heading (optional), leave it empty if necessary
+   {Optional, leave empty if necessary.  “Conclusions” can be used to
+explicit the general conclusions that can be drawn from the paper. \lipsum[1]}
+
+   \keywords{Novae, catalogue, BHTOM, light curves}
+
+   \maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+
+
+%how to cite:
+%\citet{Wyrzykowski2024}
+%and in references.bib is a code for this reference
+
+
+
+Cataclysmic variables are short period binary systems, where 
+primary component - usually a~white dwarf accretes matter from the main sequence companion star of spectral type G, K or M. In some cases the secondary component can be a subgiant or a~giant \citep{1995cvs..book.....W}. The secondary component fills its Roche lobe, as a result of which, if the magnetic field of the white dwarf is not strong, some of the matter from the star's outer layers flows through the Lagrange point $\text{L}_1$ and forms an accretion disk around the white dwarf \citep{1995cvs..book.....W}. A characteristic feature of cataclysmic variables is sudden brightening resulting from the phenomena occurring within them. Three different types of novae are distinguished depending on the physical mechanisms triggering the outbursts and the frequency with which they occur.
+
+% Cant use figure that is not ours, just describe the general picture in the text.
+
+\par The catalogue of cataclysmic variables compiled by \citet{Downes_Catalog}
+was frozen in January 2006 and has been maintained as an archive ever
+since. Its final edition lists 1,829 objects, of which 1,600 are classified
+as cataclysmic variables. The catalogue therefore reflects the state of
+knowledge in 2006. It omits systems discovered over the past two decades,
+as well as subsequent revisions to classifications and measurements of
+systems already listed.
+% i think it would be nice to reference them for example Ritter catalogue
+More recent surveys, for example 7th edition of RITTERCV released in 2014  \citep{2003A&A...404..301R} have expanded the census of cataclysmic variables
+and provided new orbital-period measurements. There is a pressing need
+to bring these results together in an up-to-date catalogue that records
+the source and uncertainty of each measurement. This is particularly
+important for studies of orbital-period evolution in eclipsing classical
+novae, where comparing orbital periods before and after an eruption
+requires reliable eclipse timings spanning both epochs.
+
+ASAS-SN Alerts and Gaia Alerts - detect cataclysmic variables (CVs) and other astronomical transients.  citation
+
+
+
+
+\par The Black Hole Target and Observation Manager (BHTOM\footnote{\url{bhtom.space}}; \citealt{2024lsst.confE...4W,Bhtomref}) is a tool to coordinate follow-up observations and process astronomical data for time domain and transient targets across a global network of telescopes. BHTOM is built upon the arget and Observation Manager (TOM), an open-source tool developed by Las Cumbres Observatory \citep{TOMref}. It allows for archivisation of  raw photometirc data provided by its users, from which PSF is automatically derived and standardised to the Gaia Synthetic Photomerty filters. In addition to collecting new observations, BHTOM will also search existing catalogues, giving an overview of all aviable data.  
+
+
+
+
+Some of targets have been already studied - citations!
+
+
+\section{Data and Methods}
+
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{targets.png}
+    \caption{Position on catalogued novaes in equatorial coordinates}
+    \label{fig:placeholder}
+\end{figure}
+
+We identified 31 novae in the BHTOM database, listed in 
+Table~\ref{tab:bhtom_novae}. For each nova, we retrieved 
+photometric data, comprising a total of more than 
+230,000 exposures.
+We selected 31 objects classified as novae from BHTOM database
+% First column
+
+% obiekty juz badane oznaczyć prace w jakich były, cytacje w tabelce np obok nazwy obiektu
+\noindent
+\centering
+
+
+\small
+\setlength{\tabcolsep}{3pt}
+
+\begin{table}[htbp]
+\caption{Novae selected from the BHTOM database. Add footnote with citations-who discovered this target..?.}
+\label{tab:bhtom_novae}
+\centering
+
+
+\small
+\setlength{\tabcolsep}{3pt}
+
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Name & RA & Dec & $N_{\mathrm{obs}}$ \\
+\midrule
+AT2026lck & 18:43:58.555 & +01:52:48.460 & 11732 \\
+TCP J18385851-0351482 & 18:38:58.470 & -03:51:49.500 & 5378 \\
+AT2025xvc & 05:42:06.464 & -67:01:06.660 & 12597 \\
+AT 2026stb & 18:31:15.618 & -05:34:31.921 & 4004 \\
+TCrB & 15:59:30.162 & +25:55:12.613 & 60793 \\
+AT2025wyg & 17:30:12.300 & -27:53:48.800 & 2697 \\
+V5856 Sgr & 18:20:52.250 & -28:22:12.108 & 8039 \\
+ASASSN-26bl & 04:31:00.535 & -68:29:50.280 & 3841 \\
+AT 2026rdg & 19:14:31.366 & +12:03:53.603 & 13415 \\
+ASASSN-25fd & 12:31:24.400 & -59:07:08.500 & 2796 \\
+PNV J05271319-7009185 & 05:27:14.114 & -70:09:22.356 & 5317 \\
+V1280 Sco & 16:57:41.219 & -32:20:35.701 & 9108 \\
+Gaia22alz & 09:29:53.064 & -56:17:25.944 & 5109 \\
+V339 Del & 20:23:30.686 & +20:46:03.777 & 11128 \\
+Nova Velorum 2025 & 10:25:13.900 & -53:31:18.900 & 4144 \\
+V1725 Sco & 17:06:46.541 & -35:28:06.816 & 6647 \\
+NovaSge2026 & 19:45:06.480 & +18:22:42.200 & 15811 \\
+ASASSN-26dt & 00:50:45.140 & -71:38:36.900 & 4174 \\
+ASASSN-26dn & 14:23:56.590 & -58:37:47.400 & 2104 \\
+AT2026noc & 11:44:33.115 & -68:48:32.940 & 2438 \\
+Nova Sagittarii 2025 no.4 & 18:03:52.780 & -31:27:24.000 & 6348 \\
+Nova Sagittarii 2025 no.2 & 17:59:04.390 & -36:01:11.100 & 2803 \\
+Nova Centauri 2025 & 14:37:21.760 & -58:47:40.800 & 5175 \\
+AT 2025nlr & 15:08:03.274 & -40:08:29.580 & 7744 \\
+AT2025abao & 00:38:48.620 & +40:46:08.300 & 10930 \\
+AT2026aabo & 00:44:54.262 & +41:33:10.530 & 3013 \\
+TCP J20354364+6131329 & 20:35:43.640 & +61:31:32.900 & 2727 \\
+ASASSN-26fc & 17:52:06.799 & -23:43:20.710 & 138 \\
+V8056 Sgr & 17:54:18.840 & -27:36:35.784 & 4144 \\
+TCP J18022164-3310319 & 18:02:21.640 & -33:10:31.900 & 2421 \\
+TCP J05210763+2338194 & 05:21:07.630 & +23:38:19.400 & 2378 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% Move to the next column
+\newpage
+
+% % Second column
+% \noindent
+% \begin{minipage}{\columnwidth}
+% \centering
+
+% \small
+% \setlength{\tabcolsep}{3pt}
+
+% \textit{Table \ref{tab:bhtom_novae} continued.}
+
+% \vspace{2mm}
+
+% \begin{tabular}{lrrr}
+% \toprule
+% Name & RA & Dec & $N_{\mathrm{obs}}$ \\
+% \midrule
+
+% \bottomrule
+% \end{tabular}
+% \vspace{2mm}
+% \captionof{table}{Novae selected from the BHTOM database.}
+% \label{tab:bhtom_novae}
+% \end{minipage}
+
+% \vspace{3mm}
+
+%   Table with notes
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=1\linewidth]{BHTOM1.png}
+%     \caption{TCP J18385851-0351482 from BHTOM}
+%     \label{fig:placeholder}
+% \end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{png2pdf.pdf}
+    \caption{TCP J18385851-0351482 from BHTOM}
+    \label{fig:TCP J18385851-0351482}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{png2pdf.pdf}
+    \caption{AT 2026rdg from BHTOM}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{png2pdf-4.pdf}
+    \caption{AT2025wyg from BHTOM}
+    \label{fig:placeholder}
+\end{figure}
+\newpage 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{targets.png}
+    \caption{Position on catalogued novae in equatorial coordinates}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\citet{Wyrzykowski2024}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusions}
+One on the most pressing problems with cataloguing cataclysmic variables is the lack of up to date data. The last sophisticated catalogue of cataclysmic variables was discontinued in 2006 \citet{Downes_Catalog}. Leaving no reliable and accessible place to find recent information regarding novae. In the old catalogue there had been 1829 recorded objects from which 1600 have been classified as cataclysmic variables. The collected data is outdated, low quality and only covers basic parameters. Photometry data and observation points from which the objects have been derived isn't easily available. In many cases the catalogues only provide estimated or rough magnitude range, without providing satisfactory light curve.
+
+BHTOM catalogue \citet{Bhtomref}, on the other hand, was able to observe and classify 31 new objects since the begging of the project. BHTOM is an ongoing project and thus we are expecting to find more variables like this in the future. What is more, data can be also obtained from a vast group of affiliated amateur astronomers. As such, any target can be added to our system. The target will then be observed by our network with the requested frequency. This enables us to collect data more efficiently. In addition, BHTOM collects raw photometric and spectroscopic data from its users, and automatically derives and standardises it with the Gaia Synthetic Photometry filters. Catalogue is also enriched by archival photometry from OCVS-V and OGLE \citet{OGLE-III}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{acknowledgements}
+      BHTOM is based on the open-source TOM Toolkit by LCO and has been developed with funding from the OPTICON-RadioNet Pilot (ORP) of the European Union's Horizon 2020 research and innovation programme under grant agreement No 101004719 (2021-2025). This project has received funding from the European Union's Horizon Europe Research and Innovation programme ACME under grant agreement No 101131928 (2024-2028).
+\end{acknowledgements}
+
+\bibliographystyle{bibtex/aa}
+\bibliography{references}
+
+
+
+
+\end{document}
